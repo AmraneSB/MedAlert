@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>MedAlert - Accueil</title>
+
+
+  <link rel="stylesheet" href="/MedAlert/css/style.css">
+  <link rel="stylesheet" href="/MedAlert/css/chatbot.css">
+
+  <link rel="manifest" href="/MedAlert/manifest.json">
+  <meta name="theme-color" content="#0b66b2">
+</head>
+<body>
+
+<header>
+  <h1>MedAlert</h1>
+  <div id="burger">☰</div>
+  <nav>
+    <a href="/MedAlert/index.html">Accueil</a>
+    <a href="/MedAlert/medicines.html">Médicaments</a>
+    <a href="/MedAlert/treatments.html">Traitements</a>
+    <a href="/MedAlert/history.html">Historique</a>
+    <span class="user-area"></span>
+  </nav>
+</header>
+
+
+  <main class="container">
+    <div id="welcome" class="card">
+      <h2>Tableau de bord</h2>
+      <div id="nextReminder" class="notice">Chargement des prochains rappels...</div>
+      <div id="voiceControls" style="margin-top:12px"></div>
+    </div>
+
+    <div id="upcoming" class="card" style="margin-top:12px">
+      <h3>Prochains rappels</h3>
+      <div id="listUpcoming">Chargement...</div>
+    </div>
+  </main>
+
+  <footer class="footer">© 2025 MedAlert</footer>
+
+
+  <script src="/MedAlert/js/auth.js"></script>
+  <script src="/MedAlert/js/app.js"></script>
+  <script src="/MedAlert/js/treatments.js"></script>
+  <script src="/MedAlert/js/reminder.js"></script>
+  <script src="/MedAlert/js/pwa.js"></script>
+  <script src="/MedAlert/js/chatbot.js"></script>
+
+  <script>
+  (async function(){
+    renderHeader();
+    await scheduleAllReminders();
+    await loadNextReminder();
+    await loadUpcoming();
+  })();
+  </script>
+
+ <script>
+  const burger = document.getElementById('burger');
+  const nav = document.querySelector('header nav');
+  if (burger && nav) {
+    burger.addEventListener('click', () => {
+      nav.classList.toggle('open');
+    });
+  }
+</script>
+
+
+  <div id="chatButton">💬</div>
+
+  <div id="chatWindow">
+    <div id="chatHeader">Assistant MedAlert</div>
+    <div id="chatMessages"></div>
+    <div id="chatInputArea">
+      <input id="chatInput" type="text" placeholder="Écrire un message...">
+      <button id="chatSend">➤</button>
+    </div>
+  </div>
+
+</body>
+</html>

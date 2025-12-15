@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>MedAlert - Connexion</title>
+  <link rel="stylesheet" href="/MedAlert/css/style.css">
+  <link rel="manifest" href="/MedAlert/manifest.json">
+<meta name="theme-color" content="#0b66b2">
+</head>
+<body>
+  <header>
+  <h1>MedAlert</h1>
+  <div id="burger">☰</div>
+  <nav>
+    <a href="/MedAlert/index.html">Accueil</a>
+    <a href="/MedAlert/medicines.html">Médicaments</a>
+    <a href="/MedAlert/treatments.html">Traitements</a>
+    <a href="/MedAlert/history.html">Historique</a>
+    <span class="user-area"></span>
+  </nav>
+</header>
+
+  <main class="container">
+    <div class="card" style="max-width:480px;margin:auto">
+      <h2>Connexion</h2>
+      <form id="loginForm">
+        <input id="login-email" placeholder="Email" required type="email">
+        <input id="login-password" placeholder="Mot de passe" required type="password">
+        <button type="submit">Se connecter</button>
+      </form>
+      <hr>
+      <h3>Inscription</h3>
+      <form id="registerForm">
+        <input id="reg-name" placeholder="Nom complet">
+        <input id="reg-email" placeholder="Email" required type="email">
+        <input id="reg-password" placeholder="Mot de passe" required type="password">
+        <button type="submit">S'inscrire</button>
+      </form>
+    </div>
+  </main>
+  <footer class="footer">© 2025 MedAlert</footer>
+
+  <script src="/MedAlert/js/auth.js"></script>
+  <script>
+    document.getElementById('registerForm').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const form = new FormData();
+      form.append('name', document.getElementById('reg-name').value);
+      form.append('email', document.getElementById('reg-email').value);
+      form.append('password', document.getElementById('reg-password').value);
+      const res = await fetch('/MedAlert/api/register.php', { method:'POST', body: form });
+      const j = await res.json();
+      alert(j.message || (j.ok? 'OK':'Erreur'));
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const form = new FormData();
+      form.append('email', document.getElementById('login-email').value);
+      form.append('password', document.getElementById('login-password').value);
+      const res = await fetch('/MedAlert/api/login.php', { method:'POST', body: form, credentials:'same-origin' });
+      const j = await res.json();
+      if (j.ok) {
+        localStorage.setItem('medalert_user', JSON.stringify(j.user));
+        window.location.href = '/MedAlert/index.html';
+      } else alert(j.message || 'Erreur');
+    });
+  </script>
+
+<script>
+  const burger = document.getElementById('burger');
+  const nav = document.querySelector('header nav');
+
+  if (burger && nav) {
+    burger.addEventListener('click', () => {
+      nav.classList.toggle('open');
+    });
+  }
+</script>
+
+
+</body>
+</html>

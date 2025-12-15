@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Mes Medicaments</title><link rel="stylesheet" href="/MedAlert/css/style.css">
+<link rel="manifest" href="/MedAlert/manifest.json">
+<meta name="theme-color" content="#0b66b2">
+</head>
+<body>
+ <header>
+  <h1>MedAlert</h1>
+  <div id="burger">☰</div>
+  <nav>
+    <a href="/MedAlert/index.html">Accueil</a>
+    <a href="/MedAlert/medicines.html">Médicaments</a>
+    <a href="/MedAlert/treatments.html">Traitements</a>
+    <a href="/MedAlert/history.html">Historique</a>
+    <span class="user-area"></span>
+  </nav>
+</header>
+<main class="container">
+    <div class="card">
+      <h2>Ajouter un médicament</h2>
+      <input id="med-name" placeholder="Nom">
+      <input id="med-dose" placeholder="Dose">
+      <textarea id="med-instr" placeholder="Instructions"></textarea>
+      <select id="med-age"><option value="Tout_public">Tout public</option><option value="-16">-16</option><option value="-18">-18</option></select>
+      <button id="addMedBtn">Ajouter</button>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <h3>Liste des médicaments</h3>
+      <div id="medList">Chargement...</div>
+    </div>
+  </main>
+  <footer class="footer">© 2025 MedAlert</footer>
+
+  <script src="/MedAlert/js/auth.js"></script>
+  <script src="/MedAlert/js/app.js"></script>
+  <script>
+    renderHeader();
+    async function loadMeds(){
+      const res = await fetch('/MedAlert/api/medicines.php');
+      const meds = await res.json();
+      const container = document.getElementById('medList');
+      container.innerHTML = meds.map(m => `<div class="card"><strong>${m.name}</strong><div>${m.dose}</div><div>${m.instructions}</div><div>Age: ${m.age_limit}</div></div>`).join('');
+    }
+    document.getElementById('addMedBtn').addEventListener('click', async ()=>{
+      const form = new FormData();
+      form.append('name', document.getElementById('med-name').value);
+      form.append('dose', document.getElementById('med-dose').value);
+      form.append('instructions', document.getElementById('med-instr').value);
+      form.append('age_limit', document.getElementById('med-age').value);
+      const res = await fetch('/MedAlert/api/medicines.php', { method:'POST', body: form, credentials:'same-origin' });
+      const j = await res.json();
+      if (j.ok) { alert('Médicament ajouté'); loadMeds(); }
+      else alert(j.message || 'Erreur');
+    });
+    loadMeds();
+  </script>
+
+<script>
+  const burger = document.getElementById('burger');
+  const nav = document.querySelector('header nav');
+  if (burger && nav) {
+    burger.addEventListener('click', () => {
+      nav.classList.toggle('open');
+    });
+  }
+</script>
+
+
+</body>
+</html>
